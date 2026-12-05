@@ -1,0 +1,23 @@
+{
+  "skill-nudge": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./dist/cli.js hook agy pre-invocation",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./dist/cli.js hook agy post-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

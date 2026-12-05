@@ -1,0 +1,59 @@
+{
+  "name": "skill-nudge",
+  "version": "0.1.0",
+  "description": "Prompt-time skill, slash-command, plugin, and MCP matcher for Claude Code and Google Antigravity (agy).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ProbotisOP/skill-nudge.git"
+  },
+  "homepage": "https://github.com/ProbotisOP/skill-nudge#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "nudge": "./dist/cli.js",
+    "skill-nudge": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "plugin.json",
+    "hooks.json",
+    ".claude-plugin",
+    "hooks",
+    "skills",
+    "commands",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('dist-test',{recursive:true,force:true})\"",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "keywords": [
+    "claude-code",
+    "antigravity",
+    "agy",
+    "skills",
+    "hooks",
+    "mcp",
+    "plugins",
+    "cli",
+    "ai-agents"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
